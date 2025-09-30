@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "typeface-noto-serif";
+@import "react-datepicker/dist/react-datepicker.css";
+
+
+/* 引入自訂字型 */
+@font-face {
+  font-family: 'Sabon LT Std Roman';
+  src: url('./fonts/Sabon LT Std Roman.otf');
+}
+
+@font-face {
+  font-family: 'Sabon LT Std Bold';
+  src: url('./fonts/Sabon LT Std Bold.otf');
+}
+
+@font-face {
+  font-family: 'Sabon LT Std Italic';
+  src: url('./fonts/Sabon LT Std Italic.otf');
+}
+
+@font-face {
+  font-family: 'Sabon LT Std Bold Italic';
+  src: url('./fonts/Sabon LT Std Bold Italic.otf');
+}
+
+@font-face {
+  font-family: "BigDotOnly";
+  src: url("/fonts/BigDotOnly.woff2") format("woff2");
+  unicode-range: U+25CF;/* 密碼黑點 */
+}
+
+/* Google Noto Serif */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
+
+
+:root {
+  --font-sabon-n: Sabon LT Std Roman, noto-serif, sans-serif;
+  --font-sabon-b: Sabon LT Std Bold, noto-serif, sans-serif;
+  --font-sabon-i: Sabon LT Std Italic, noto-serif, sans-serif;
+  --font-sabon-bi: Sabon LT Std Bold Italic, noto-serif, sans-serif;
+  --font-noto-serif: Noto Serif TC, Sabon LT Std Roman, serif;
+}
+
+@layer base {
+  /* 預設：英文使用 Sabon */
+  html {
+    font-family: var(--font-sabon-n);
+    font-weight: 400;
+  }
+
+  /* 中文區段：使用 Noto Serif TC */
+  :where(*) {
+    font-weight: 700;
+    font-family: var(--font-noto-serif);
+    unicode-range: U+4E00-9FFF, U+3400-4DBF, U+3000-303F;
+  }
+}
+
+/* 1) 把 Google 插入的提示橫條 iframe 全部藏起來 */
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate {
+  display: none !important;
+}
+
+/* 2) 修正 Google 強制把 body 往下推 */
+html, body {
+  top: 0 !important;
+}

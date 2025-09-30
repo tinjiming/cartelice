@@ -1,0 +1,22 @@
+{
+    "name": "cartelice/api",
+    "autoload": {
+        "psr-4": {
+            "Cartelice\\Api\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "tinjiming",
+            "email": "tinjiming@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "guzzlehttp/guzzle": "^7.10",
+        "google/apiclient": "^2.15",
+        "twilio/sdk": "^8.7",
+        "phpmailer/phpmailer": "^6.10",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}

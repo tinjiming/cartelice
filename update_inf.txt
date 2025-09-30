@@ -1,0 +1,29 @@
+8/15_
+重點差異與修正摘要（為什麼現在能正常顯示地圖）
+
+避免重複載入 API
+
+原本：每次掛載時動態插入 script，還帶 callback=initMap，StrictMode 下易重複執行，導致「You have included the Google Maps JavaScript API multiple times」。
+現在：用單例 Promise + 唯一 script id，已載入就不再插入；不移除 script，只標記取消；加上 __mapInitialized 防止重複初始化。
+載入方式調整
+
+原本：依賴 URL 的 callback=initMap 與全域 window.initMap。
+現在：移除 callback，script 載入完成後再初始化地圖，避免競態與多來源呼叫。
+AdvancedMarkerElement 修正
+
+原本：用 window.google.maps.Marker.AdvancedMarkerElement（命名空間不正確），且未載入對應庫。
+現在：加 libraries=marker 並使用 google.maps.marker.AdvancedMarkerElement；若不可用，自動退回一般 google.maps.Marker。
+模板字串錯誤修正
+
+原本：把 API Key 寫成 ${AIza...}，被當成未宣告變數造成 ReferenceError。
+現在：改為純字串或使用常數插值（建議用常數/環境變數）。這一步解決了「Google Maps API 加載失敗: ReferenceError」並順利載入 API。
+
+
+把 Tailwind 從 vite.config.js 移出，改到 postcss.config.js。
+
+原因就是 Tailwind 官方現在走 PostCSS plugin 機制，直接寫在 vite.config.js 會出錯。
+
+所以 分開才是正規做法：vite.config.js 管 Vite、postcss.config.js 管 CSS pipeline。
+
+
+tailwind字型樣式修正 fontface不能寫一起!!
